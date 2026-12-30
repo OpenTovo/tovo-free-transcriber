@@ -12,18 +12,18 @@ allowBuilds:
   workerd: true
 
 overrides:
+  "@node-minify/terser>terser": 5.51.4
   # --- pnpm v11 trust-downgrade guards (install-time, not audit) ---
   # @types/node pulls undici-types@6.21.0 and @babel/core pulls semver@6.3.1;
   # both lost provenance attestation and are blocked by pnpm's supply-chain
   # check. Pin to trusted releases (synced with tovo.dev).
   undici-types: 6.27.0
-  semver@6: 7.8.4
+  semver@6: 7.8.6
   # --- Audit fix (moderate) ---
   # postcss <8.5.10: XSS via unescaped </style> in CSS stringify output.
   # Pulled transitively by next 15 / @next/third-parties / @opennextjs/cloudflare;
   # overridden because next 15 can't be bumped to a release bundling the patch.
   postcss: 8.5.24
   sharp: 0.35.5
-  undici: 7.30.2
   minimatch@10.2.6>brace-expansion: 5.0.13
   brace-expansion@2: 2.1.8
